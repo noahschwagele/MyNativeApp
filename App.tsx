@@ -5,11 +5,10 @@
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import { StatusBar, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import {
   SafeAreaProvider,
-  useSafeAreaInsets,
+  
 } from 'react-native-safe-area-context';
 
 function App() {
@@ -17,6 +16,7 @@ function App() {
 
   return (
     <SafeAreaProvider>
+
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
       <AppContent />
     </SafeAreaProvider>
@@ -24,22 +24,28 @@ function App() {
 }
 
 function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
 
   return (
     <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+      <Text style={styles.textStyle}>Hello World</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
+    backgroundColor: '#132',
+    alignContent: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color: '#fff',
     flex: 1,
   },
+  textStyle: {
+    color: 'white',
+    fontWeight: 900,
+    fontSize: 28
+  }
 });
 
 export default App;
