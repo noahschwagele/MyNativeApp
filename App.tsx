@@ -1,51 +1,31 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React from 'react';
+import { StatusBar } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ThemeProvider, useTheme } from './src/utils/ThemeContext';
+import AppRouter from './src/routes/AppRouter';
 
-import { StatusBar, StyleSheet, Text, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
+const AppContent = () => {
+  const { isDark } = useTheme();
   
-} from 'react-native-safe-area-context';
+  return (
+    <>
+      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
+      <NavigationContainer>
+        <AppRouter />
+      </NavigationContainer>
+    </>
+  );
+};
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
   return (
     <SafeAreaProvider>
-
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <ThemeProvider>
+        <AppContent />
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }
-
-function AppContent() {
-
-  return (
-    <View style={styles.container}>
-      <Text style={styles.textStyle}>Hello World</Text>
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: '#132',
-    alignContent: 'center',
-    alignItems: 'center',
-    justifyContent: 'center',
-    color: '#fff',
-    flex: 1,
-  },
-  textStyle: {
-    color: 'white',
-    fontWeight: 900,
-    fontSize: 28
-  }
-});
 
 export default App;
